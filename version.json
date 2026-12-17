@@ -1,0 +1,27 @@
+{
+  "appName": "青雾 · MistLift",
+  "packageId": "com.myfitness.tracker",
+  "versionName": "2.19.0",
+  "versionCode": 22,
+  "fileName": "MistLift-v2.19.0.apk",
+  "sourceFileName": "青雾_MistLift_v22.apk",
+  "sizeBytes": 3967520,
+  "sizeText": "3.78 MB",
+  "sha256": "E9AA076E3F25A92E9A2E937257495A7E1755480511BFE68313C77B104CC31FE3",
+  "releasePageUrl": "https://github.com/yuzhujunya/mistlift-releases/releases/tag/v2.19.0",
+  "directDownloadUrl": "https://github.com/yuzhujunya/mistlift-releases/releases/download/v2.19.0/MistLift-v2.19.0.apk",
+  "updatedAt": "2026-12-17T09:05:00Z",
+  "changelog": [
+    "【记录】页「最近打卡记录」正上方新增常驻「最近删除」磨砂入口，支持删除后 5 秒即时撤销与一键复原",
+    "根治熄屏/锁屏状态下组间休息提醒不弹出问题，升级 AlarmManager.setAlarmClock 闹钟调度与全新锁屏通知渠道",
+    "暂停退出同步+异步双保险快照落盘，支持同一天分时段续练进度继承与无重复合并统计",
+    "新增组次方向与单边配对标签（绳索小臂 UP/DOWN、Y拉 LEFT/RIGHT 双边配对智能休息）"
+  ],
+  "changelogEn": [
+    "Added persistent Recently Deleted bar above Recent Workouts with 5s instant undo & one-tap restore",
+    "Fixed screen-off/lockscreen rest timer wakeup via AlarmManager.setAlarmClock & dedicated alarm notification channel",
+    "Dual sync localStorage + IndexedDB draft snapshots on pause, plus same-day split-session continuation & merge",
+    "Added directional/unilateral set tags (UP/DOWN & paired LEFT/RIGHT with smart unilateral rest trigger)"
+  ],
+  "mirrors": []
+}

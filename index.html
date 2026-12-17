@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>青雾 MistLift · 安卓离线健身打卡 App 下载</title>
+  <meta name="description" content="青雾 MistLift 纯离线安卓健身打卡 App 官方发布页" />
+  <link rel="icon" type="image/png" href="./app-logo.png" />
+  <style>
+    :root {
+      --bg-base: #e6f5ec;
+      --bg-grad-a: #bde7ce;
+      --bg-grad-b: #e9edc9;
+      --bg-grad-c: #d7f2e4;
+      --glass: rgba(255, 255, 255, 0.78);
+      --glass-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(255, 255, 255, 0.75);
+      --text-main: #183628;
+      --text-sub: #476857;
+      --text-muted: #6c8a79;
+      --accent: #38a169;
+      --accent-dark: #2b8555;
+      --accent-soft: rgba(56, 161, 105, 0.12);
+      --warn-bg: rgba(255, 246, 224, 0.94);
+      --warn-border: rgba(217, 119, 6, 0.28);
+      --warn-text: #854d0e;
+      --shadow: 0 18px 45px -18px rgba(24, 54, 40, 0.18);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--bg-base) 0%, #f1f7ea 52%, #e0f2e7 100%);
+      overflow-x: hidden;
+      padding: env(safe-area-inset-top, 16px) 16px calc(32px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Fluid Mist Ambient Background */
+    .mist-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.72;
+      animation: floatSlow 20s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 78vw; height: 78vw; max-width: 480px; max-height: 480px; background: var(--bg-grad-a); top: -18%; left: -16%; }
+    .blob-2 { width: 70vw; height: 70vw; max-width: 420px; max-height: 420px; background: var(--bg-grad-b); bottom: -12%; right: -12%; animation-delay: -7s; }
+    .blob-3 { width: 62vw; height: 62vw; max-width: 380px; max-height: 380px; background: var(--bg-grad-c); top: 36%; left: 26%; animation-delay: -13s; }
+
+    @keyframes floatSlow {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(24px, -20px, 0) scale(1.08); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* WeChat / QQ Interception Warning Banner */
+    .ua-banner {
+      display: none;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 22px;
+      padding: 13px 15px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.55;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px -12px rgba(217, 119, 6, 0.25);
+    }
+    .ua-banner.visible { display: flex; align-items: flex-start; gap: 10px; }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 2px;
+    }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      letter-spacing: 0.02em;
+    }
+    .lang-pill {
+      border: 1px solid var(--glass-border);
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* Frosted Card */
+    .card {
+      background: var(--glass);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .app-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 10px 24px -10px rgba(56, 161, 105, 0.45);
+      flex-shrink: 0;
+    }
+    .hero-info { min-width: 0; flex: 1; }
+    .app-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .app-sub {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 16px;
+    }
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .pill-muted {
+      background: rgba(24, 54, 40, 0.06);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Primary CTA Button */
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px 20px;
+      border-radius: 999px;
+      border: none;
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 15.5px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #43b479 0%, #2f925f 100%);
+      box-shadow: 0 12px 26px -10px rgba(47, 146, 95, 0.65);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-strong);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* Mirror / Route Drawer */
+    .mirrors-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(24, 54, 40, 0.08);
+      display: none;
+    }
+    .mirrors-box.open { display: block; }
+    .mirrors-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-sub);
+      margin: 0 0 8px;
+    }
+    .mirror-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mirror-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 54, 40, 0.07);
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .mirror-empty {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      background: rgba(24, 54, 40, 0.04);
+      padding: 10px 12px;
+      border-radius: 14px;
+    }
+
+    /* Section Headers & Lists */
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .changelog-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    /* SHA-256 Card */
+    .sha-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(24, 54, 40, 0.045);
+    }
+    .sha-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-sub);
+      word-break: break-all;
+      line-height: 1.4;
+    }
+    .copy-mini {
+      flex-shrink: 0;
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .tips-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-sub);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 4px 0 8px;
+    }
+    .footer a { color: var(--accent-dark); font-weight: 700; text-decoration: none; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(24, 54, 40, 0.90);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 20;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="mist-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="container">
+    <!-- WeChat / QQ Interception Notice -->
+    <div id="uaBanner" class="ua-banner" role="alert">
+      <span>⚠️</span>
+      <span id="uaBannerText">检测到当前在微信/QQ内打开，可能拦截 APK 下载，请点击右上角「⋯」→ 在浏览器中打开</span>
+    </div>
+
+    <div class="topbar">
+      <span id="brandTag" class="brand-tag">MistLift · Pure Offline Android Release</span>
+      <button id="langToggleBtn" class="lang-pill" type="button">EN / 中文</button>
+    </div>
+
+    <!-- Main Download Hero Card -->
+    <section class="card">
+      <div class="hero">
+        <img src="./app-logo.png" alt="青雾 MistLift" class="app-icon" />
+        <div class="hero-info">
+          <h1 id="appTitle" class="app-title">青雾 · MistLift</h1>
+          <p id="appSub" class="app-sub">纯离线极简健身打卡 · 本地隐私零联网</p>
+        </div>
+      </div>
+
+      <div class="meta-pills">
+        <span id="verPill" class="pill">v2.19.0 (Build 22)</span>
+        <span id="sizePill" class="pill-muted">3.78 MB</span>
+        <span id="datePill" class="pill-muted">2026-12-17</span>
+      </div>
+
+      <a id="primaryDownloadBtn" class="btn-primary" href="https://github.com/yuzhujunya/mistlift-releases/releases/download/v2.19.0/MistLift-v2.19.0.apk" download>
+        <span id="primaryDownloadText">⬇ 直接下载 APK</span>
+      </a>
+
+      <div class="btn-row">
+        <button id="copyUrlBtn" class="btn-secondary" type="button">
+          <span id="copyUrlText">📋 复制官方直链</span>
+        </button>
+        <button id="toggleMirrorsBtn" class="btn-secondary" type="button">
+          <span id="toggleMirrorsText">🚀 备用下载路线</span>
+        </button>
+      </div>
+
+      <div id="mirrorsBox" class="mirrors-box">
+        <p id="mirrorsTitle" class="mirrors-title">国内备用路线 / 加速代理</p>
+        <div id="mirrorList" class="mirror-list"></div>
+      </div>
+    </section>
+
+    <!-- Changelog + SHA-256 -->
+    <section class="card">
+      <h2 id="changelogHeading" class="section-title">
+        <span>✨ 本次更新亮点</span>
+        <a id="releasePageLink" href="https://github.com/yuzhujunya/mistlift-releases/releases/tag/v2.19.0" target="_blank" rel="noopener" style="font-size:12px;color:var(--accent-dark);text-decoration:none;">GitHub Release ↗</a>
+      </h2>
+      <ul id="changelogList" class="changelog-list"></ul>
+
+      <div style="margin-top:14px;">
+        <div class="section-title" style="margin-bottom:6px;">
+          <span id="shaLabel" style="font-size:12px;color:var(--text-sub);">APK 文件校验 (SHA-256)</span>
+        </div>
+        <div class="sha-box">
+          <span id="shaValue" class="sha-text">E9AA076E3F25A92E9A2E937257495A7E1755480511BFE68313C77B104CC31FE3</span>
+          <button id="copyShaBtn" class="copy-mini" type="button">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Installation Tips -->
+    <section class="card">
+      <h2 id="tipsHeading" class="section-title">📱 安卓安装小贴士</h2>
+      <ul id="tipsList" class="tips-list">
+        <li>若系统提示“未知来源应用”，请在弹窗中允许当前浏览器安装 APK。</li>
+        <li>沿用同一正式签名证书发布：<strong>老用户直接覆盖安装</strong>，原有训练记录、身体档案、自定义动作与器材照片 100% 保留不丢失。</li>
+        <li>建议在手机【设置 → 提醒与铃声】内按引导开启锁屏显示、精确闹钟与通知权限，熄屏休息倒计时准点亮屏响铃。</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      <span id="footerText">开源分发页 · </span>
+      <a href="https://github.com/yuzhujunya/mistlift-releases" target="_blank" rel="noopener">yuzhujunya/mistlift-releases</a>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 可维护国内加速前缀 & 网盘备用链接配置区（填好实测可用的链接后提交即可）
+    // Maintainable Mirror Prefixes & Backup Links (configure verified URLs here)
+    // =========================================================================
+    var MIRROR_PREFIXES = [
+      // 示例 / Example:
+      // { name: "自建 Cloudflare Worker 加速", nameEn: "Cloudflare Worker Proxy", prefix: "https://your-worker.example.workers.dev/" }
+    ];
+
+    var BACKUP_LINKS = [
+      // 示例 / Example:
+      // { name: "123云盘 / 蓝奏云", nameEn: "Backup Cloud Drive", url: "https://example.com/mistlift" }
+    ];
+
+    // Fallback metadata matching version.json so the page still renders even offline
+    var FALLBACK_META = {
+      versionName: "2.19.0",
+      versionCode: 22,
+      fileName: "MistLift-v2.19.0.apk",
+      sizeText: "3.78 MB",
+      sha256: "E9AA076E3F25A92E9A2E937257495A7E1755480511BFE68313C77B104CC31FE3",
+      releasePageUrl: "https://github.com/yuzhujunya/mistlift-releases/releases/tag/v2.19.0",
+      directDownloadUrl: "https://github.com/yuzhujunya/mistlift-releases/releases/download/v2.19.0/MistLift-v2.19.0.apk",
+      updatedAt: "2026-12-17",
+      changelog: [],
+      changelogEn: [],
+      mirrors: []
+    };
+
+    var lang = /^zh/i.test(navigator.language || "zh") ? "zh" : "en";
+    var currentMeta = FALLBACK_META;
+
+    var COPY = {
+      zh: {
+        uaWarn: "检测到当前在微信/QQ内打开，可能拦截 APK 下载，请点击右上角「⋯」→ 在浏览器中打开",
+        brandTag: "青雾 · 纯离线安卓官方分发页",
+        appTitle: "青雾 · MistLift",
+        appSub: "纯离线极简健身打卡 · 本地隐私零联网",
+        downloadBtn: "⬇ 直接下载 APK",
+        copyUrl: "📋 复制官方直链",
+        mirrorsBtn: "🚀 备用下载路线",
+        mirrorsTitle: "国内备用路线 / 加速代理",
+        mirrorsEmpty: "暂未配置第三方加速源。国内用户若直链较慢，可点击左侧「复制官方直链」并在手机下载工具中粘贴，或在 index.html 的 MIRROR_PREFIXES / BACKUP_LINKS 填入自建反代或网盘地址。",
+        changelogHeading: "✨ 本次更新亮点",
+        shaLabel: "APK 文件校验 (SHA-256)",
+        copyBtn: "复制",
+        copiedUrl: "已复制官方 APK 直链",
+        copiedSha: "已复制 SHA-256 校验值",
+        tipsHeading: "📱 安卓安装小贴士",
+        tips: [
+          "若系统提示“未知来源应用”，请在弹窗中允许当前浏览器安装 APK。",
+          "沿用同一正式签名证书发布：老用户直接覆盖安装，原有训练记录、身体档案、自定义动作与器材照片 100% 保留不丢失。",
+          "建议在 App【设置 → 提醒与铃声】内按引导开启锁屏显示、精确闹钟与通知权限，熄屏休息倒计时准点亮屏响铃。"
+        ],
+        footer: "分发仓库 · "
+      },
+      en: {
+        uaWarn: "Opened inside WeChat / QQ browser which may block APK downloads. Tap '⋯' at top-right → Open in System Browser.",
+        brandTag: "MistLift · Pure Offline Android Release",
+        appTitle: "MistLift · 青雾",
+        appSub: "100% Offline Minimalist Workout Tracker · Local Privacy",
+        downloadBtn: "⬇ Download APK",
+        copyUrl: "📋 Copy Official URL",
+        mirrorsBtn: "🚀 Mirror Routes",
+        mirrorsTitle: "Alternative Mirrors / Cloud Drives",
+        mirrorsEmpty: "No custom mirror URLs configured yet. You can add verified Cloudflare Worker proxies or cloud drive links in MIRROR_PREFIXES / BACKUP_LINKS inside index.html.",
+        changelogHeading: "✨ What's New",
+        shaLabel: "APK Integrity Checksum (SHA-256)",
+        copyBtn: "Copy",
+        copiedUrl: "Official APK URL copied",
+        copiedSha: "SHA-256 checksum copied",
+        tipsHeading: "📱 Android Install Guide",
+        tips: [
+          "Allow your browser to install unknown apps if Android prompts for installation permission.",
+          "Signed with the same release keystore: installing over an older version preserves 100% of your workout logs, body profile & photos.",
+          "Enable Notifications, Exact Alarms & Lockscreen Display in App Settings → Alerts for screen-off rest alarms."
+        ],
+        footer: "Release Repo · "
+      }
+    };
+
+    function showToast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(function () { el.classList.remove("show"); }, 2200);
+    }
+
+    function copyText(text, toastMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast(toastMsg); }).catch(function () { fallbackCopy(text, toastMsg); });
+      } else {
+        fallbackCopy(text, toastMsg);
+      }
+    }
+
+    function fallbackCopy(text, toastMsg) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(toastMsg); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function checkWeChatOrQQ() {
+      var ua = navigator.userAgent || "";
+      if (/MicroMessenger|\bQQ\//i.test(ua)) {
+        document.getElementById("uaBanner").classList.add("visible");
+      }
+    }
+
+    function renderMirrors(meta) {
+      var listEl = document.getElementById("mirrorList");
+      var c = COPY[lang];
+      listEl.innerHTML = "";
+      var items = [];
+
+      MIRROR_PREFIXES.forEach(function (m) {
+        if (m && m.prefix) {
+          var p = m.prefix.endsWith("/") ? m.prefix : m.prefix + "/";
+          items.push({ label: (lang === "zh" ? m.name : (m.nameEn || m.name)), url: p + meta.directDownloadUrl });
+        }
+      });
+
+      BACKUP_LINKS.forEach(function (b) {
+        if (b && b.url) {
+          items.push({ label: (lang === "zh" ? b.name : (b.nameEn || b.name)), url: b.url });
+        }
+      });
+
+      if (Array.isArray(meta.mirrors)) {
+        meta.mirrors.forEach(function (m) {
+          if (m && m.url) {
+            items.push({ label: (lang === "zh" ? (m.name || m.url) : (m.nameEn || m.name || m.url)), url: m.url });
+          } else if (m && m.prefix) {
+            var p = m.prefix.endsWith("/") ? m.prefix : m.prefix + "/";
+            items.push({ label: m.name || p, url: p + meta.directDownloadUrl });
+          }
+        });
+      }
+
+      if (items.length === 0) {
+        var emptyP = document.createElement("p");
+        emptyP.className = "mirror-empty";
+        emptyP.textContent = c.mirrorsEmpty;
+        listEl.appendChild(emptyP);
+        return;
+      }
+
+      items.forEach(function (it) {
+        var a = document.createElement("a");
+        a.className = "mirror-link";
+        a.href = it.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.innerHTML = "<span>" + it.label + "</span><span>↗</span>";
+        listEl.appendChild(a);
+      });
+    }
+
+    function renderUI() {
+      var c = COPY[lang];
+      var m = currentMeta;
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en-US";
+      document.getElementById("uaBannerText").textContent = c.uaWarn;
+      document.getElementById("brandTag").textContent = c.brandTag;
+      document.getElementById("appTitle").textContent = c.appTitle;
+      document.getElementById("appSub").textContent = c.appSub;
+      document.getElementById("verPill").textContent = "v" + m.versionName + " (Build " + m.versionCode + ")";
+      document.getElementById("sizePill").textContent = m.sizeText || "";
+      document.getElementById("datePill").textContent = (m.updatedAt || "").slice(0, 10);
+
+      var dlBtn = document.getElementById("primaryDownloadBtn");
+      dlBtn.href = m.directDownloadUrl;
+      dlBtn.setAttribute("download", m.fileName || "MistLift.apk");
+      document.getElementById("primaryDownloadText").textContent = c.downloadBtn + " (" + (m.fileName || "") + ")";
+
+      document.getElementById("copyUrlText").textContent = c.copyUrl;
+      document.getElementById("toggleMirrorsText").textContent = c.mirrorsBtn;
+      document.getElementById("mirrorsTitle").textContent = c.mirrorsTitle;
+      document.getElementById("changelogHeading").firstElementChild.textContent = c.changelogHeading;
+      document.getElementById("releasePageLink").href = m.releasePageUrl;
+      document.getElementById("shaLabel").textContent = c.shaLabel;
+      document.getElementById("shaValue").textContent = m.sha256;
+      document.getElementById("copyShaBtn").textContent = c.copyBtn;
+      document.getElementById("tipsHeading").textContent = c.tipsHeading;
+      document.getElementById("footerText").textContent = c.footer;
+
+      var clEl = document.getElementById("changelogList");
+      clEl.innerHTML = "";
+      var logs = lang === "en" && Array.isArray(m.changelogEn) && m.changelogEn.length ? m.changelogEn : (m.changelog || []);
+      logs.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        clEl.appendChild(li);
+      });
+
+      var tipsEl = document.getElementById("tipsList");
+      tipsEl.innerHTML = "";
+      c.tips.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        tipsEl.appendChild(li);
+      });
+
+      renderMirrors(m);
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", function () {
+      lang = lang === "zh" ? "en" : "zh";
+      renderUI();
+    });
+
+    document.getElementById("copyUrlBtn").addEventListener("click", function () {
+      copyText(currentMeta.directDownloadUrl, COPY[lang].copiedUrl);
+    });
+
+    document.getElementById("copyShaBtn").addEventListener("click", function () {
+      copyText(currentMeta.sha256, COPY[lang].copiedSha);
+    });
+
+    document.getElementById("toggleMirrorsBtn").addEventListener("click", function () {
+      document.getElementById("mirrorsBox").classList.toggle("open");
+    });
+
+    checkWeChatOrQQ();
+    renderUI();
+
+    fetch("./version.json?t=" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (data && data.versionName) {
+          currentMeta = data;
+          renderUI();
+        }
+      })
+      .catch(function () {
+        // fallback already rendered cleanly
+      });
+  </script>
+</body>
+</html>
